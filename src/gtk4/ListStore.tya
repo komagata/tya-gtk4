@@ -1,0 +1,27 @@
+class ListStore
+  static new = ->
+    return ListStore()
+
+  initialize = ->
+    self.items = []
+
+  append = value ->
+    self.items.push(value)
+    return self
+
+  remove = index ->
+    next = []
+    i = 0
+    while i < self.items.len()
+      if i != index
+        next.push(self.items[i])
+      i = i + 1
+    self.items = next
+    return self
+
+  clear = ->
+    self.items = []
+    return self
+
+  len = ->
+    return self.items.len()

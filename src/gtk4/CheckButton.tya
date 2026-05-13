@@ -1,0 +1,15 @@
+class CheckButton
+  static new = label ->
+    return CheckButton(gtk4_widget_new_native("check", label))
+
+  initialize = handle ->
+    self.handle = handle
+
+  active? = ->
+    return gtk4_widget_get_bool_native(self.handle, "active")
+
+  set_active = value ->
+    return gtk4_widget_set_bool_native(self.handle, "active", value)
+
+  on_toggled = fn ->
+    return gtk4_widget_signal_native(self.handle, "toggled", fn)

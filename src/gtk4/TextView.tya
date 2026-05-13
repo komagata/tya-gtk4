@@ -1,0 +1,20 @@
+class TextView
+  static new = ->
+    return TextView(gtk4_widget_new_native("textview", ""))
+
+  initialize = handle ->
+    self.handle = handle
+    self.value = ""
+
+  text = ->
+    return self.value
+
+  set_text = text ->
+    self.value = text
+    return self
+
+  set_monospace = value ->
+    return gtk4_widget_set_bool_native(self.handle, "monospace", value)
+
+  set_editable = value ->
+    return gtk4_widget_set_bool_native(self.handle, "editable", value)

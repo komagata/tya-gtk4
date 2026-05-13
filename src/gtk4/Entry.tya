@@ -1,0 +1,15 @@
+class Entry
+  static new = ->
+    return Entry(gtk4_widget_new_native("entry", ""))
+
+  initialize = handle ->
+    self.handle = handle
+
+  text = ->
+    return gtk4_widget_get_text_native(self.handle)
+
+  set_text = text ->
+    return gtk4_widget_set_text_native(self.handle, text)
+
+  on_changed = fn ->
+    return gtk4_widget_signal_native(self.handle, "changed", fn)

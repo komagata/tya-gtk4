@@ -1,0 +1,30 @@
+import gtk4
+
+class SettingsPanel
+  static activate = app ->
+    css = r<<<CSS
+    window { background: #111; }
+    label { color: #f5f5f5; }
+    CSS
+    Css.load(css)
+    window = Window.new(app)
+    window.set_title("Omarchy Settings")
+    window.set_default_size(480, 320)
+    window.set_decorated(false)
+    box = Box.vertical(12)
+    box.set_margin(16, 16, 16, 16)
+    box.append(Label.new("Omarchy Tool"))
+    entry = Entry.new()
+    entry.set_text("workspace")
+    box.append(entry)
+    switch = Switch.new()
+    switch.set_active(true)
+    box.append(switch)
+    box.append(Button.new("Apply"))
+    window.set_child(box)
+    window.present()
+    app.quit_after(100)
+
+app = Application.new("org.example.Settings")
+app.on_activate(SettingsPanel.activate)
+app.run(args())

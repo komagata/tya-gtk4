@@ -1,0 +1,20 @@
+import gtk4
+
+class ClipboardExample
+  static copy_action = _value ->
+    Clipboard.default().set_text("copied")
+
+  static activate = app ->
+    clipboard = Clipboard.default()
+    clipboard.set_text("hello")
+    action = Action.new("copy", ClipboardExample.copy_action)
+    shortcut = Shortcut.new("<Control>C", "copy")
+    window = Window.new(app)
+    window.add_action(action)
+    window.set_child(Label.new(shortcut.action_name))
+    window.present()
+    app.quit_after(100)
+
+app = Application.new("org.example.Clipboard")
+app.on_activate(ClipboardExample.activate)
+app.run(args())

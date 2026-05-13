@@ -1,0 +1,13 @@
+class MenuButton
+  static new = ->
+    return MenuButton(gtk4_widget_new_native("button", "Menu"))
+
+  initialize = handle ->
+    self.handle = handle
+
+  set_label = text ->
+    return gtk4_widget_set_text_native(self.handle, text)
+
+  set_popover = popover ->
+    self.popover = popover
+    return self

@@ -1,0 +1,14 @@
+import gtk4
+
+class Hello
+  static activate = app ->
+    window = Window.new(app)
+    window.set_title("Hello Tya GTK4")
+    window.set_default_size(320, 180)
+    window.set_child(Label.new("Hello Tya"))
+    window.present()
+    app.quit_after(100)
+
+app = Application.new("org.example.Hello")
+app.on_activate(Hello.activate)
+app.run(args())

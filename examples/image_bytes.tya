@@ -1,0 +1,16 @@
+import gtk4
+
+embed "assets/pixel.ppm" as pixel
+
+class ImageBytes
+  static activate = app ->
+    window = Window.new(app)
+    image = Image.from_bytes("pixel.ppm", pixel)
+    image.set_pixel_size(32)
+    window.set_child(image)
+    window.present()
+    app.quit_after(100)
+
+app = Application.new("org.example.ImageBytes")
+app.on_activate(ImageBytes.activate)
+app.run(args())

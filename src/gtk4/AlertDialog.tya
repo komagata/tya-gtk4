@@ -1,0 +1,16 @@
+class AlertDialog
+  static new = title, body ->
+    return AlertDialog(title, body)
+
+  initialize = title, body ->
+    self.title = title
+    self.body = body
+    self.responses = {}
+
+  add_response = id, label ->
+    self.responses[id] = label
+    return self
+
+  choose = _parent, fn ->
+    fn({ ok: false, error: "gtk4 alert async choose is not available in headless tests" })
+    return self

@@ -1,0 +1,9 @@
+class ScrolledWindow
+  static new = ->
+    return ScrolledWindow(gtk4_widget_new_native("scrolled", ""))
+
+  initialize = handle ->
+    self.handle = handle
+
+  set_child = widget ->
+    return gtk4_widget_append_native(self.handle, widget.handle)

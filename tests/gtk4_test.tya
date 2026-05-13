@@ -1,0 +1,58 @@
+import gtk4
+import unittest
+
+class Gtk4Test extends TestCase
+  static ignore_result = result ->
+    return result
+
+  static ignore_text = text ->
+    return text
+
+  test_widget_construction_and_properties = ->
+    box = Box.vertical(8)
+    label = Label.new("Hello")
+    label.set_text("Changed")
+    self.assert_equal("Changed", label.text(), "label")
+    button = Button.new("Apply")
+    entry = Entry.new()
+    entry.set_text("value")
+    self.assert_equal("value", entry.text(), "entry")
+    switch = Switch.new()
+    switch.set_active(true)
+    self.assert(switch.active?(), "switch")
+    check = CheckButton.new("Check")
+    check.set_active(true)
+    self.assert(check.active?(), "check")
+    box.append(label).append(button).append(entry).append(switch).append(check)
+    progress = ProgressBar.new()
+    progress.set_fraction(0.5)
+    progress.set_text("Half")
+    spinner = Spinner.new()
+    spinner.start().stop()
+
+  test_models_actions_dialogs_clipboard = ->
+    store = ListStore.new()
+    store.append({ name: "one" }).append({ name: "two" })
+    self.assert_equal(2, store.len(), "store")
+    view = ColumnView.new(store)
+    view.append_text_column("Name", row -> row["name"])
+    action = Action.new("save", _value -> nil)
+    shortcut = Shortcut.new("<Control>S", "save")
+    self.assert_equal("save", action.name, "action")
+    self.assert_equal("save", shortcut.action_name, "shortcut")
+    alert = AlertDialog.new("Title", "Body")
+    alert.add_response("ok", "OK")
+    alert.choose(nil, Gtk4Test.ignore_result)
+    FileDialog.open(nil, Gtk4Test.ignore_result)
+    clipboard = Clipboard.default()
+    clipboard.set_text("copied")
+    clipboard.read_text(Gtk4Test.ignore_text)
+    self.assert_equal("copied", clipboard.text, "clipboard")
+
+  test_compile_only_media_and_css = ->
+    css = r<<<CSS
+    label { color: red; }
+    CSS
+    Css.load(css)
+    Image.from_bytes("pixel", b"abc").set_pixel_size(16)
+    Picture.from_bytes("pixel", b"abc").set_can_shrink(true)

@@ -1,0 +1,15 @@
+class Switch
+  static new = ->
+    return Switch(gtk4_widget_new_native("switch", ""))
+
+  initialize = handle ->
+    self.handle = handle
+
+  active? = ->
+    return gtk4_widget_get_bool_native(self.handle, "active")
+
+  set_active = value ->
+    return gtk4_widget_set_bool_native(self.handle, "active", value)
+
+  on_changed = fn ->
+    return gtk4_widget_signal_native(self.handle, "notify::active", fn)

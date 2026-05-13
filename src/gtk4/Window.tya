@@ -1,0 +1,60 @@
+class Window
+  static new = app ->
+    return Window(gtk4_window_new_native(app.handle))
+
+  static application = app ->
+    return Window.new(app)
+
+  initialize = handle ->
+    self.handle = handle
+    self.closed = false
+
+  present = ->
+    return gtk4_window_present_native(self.handle)
+
+  close = ->
+    if self.closed
+      return nil
+    self.closed = true
+    return gtk4_window_close_native(self.handle)
+
+  set_title = title ->
+    return gtk4_window_set_title_native(self.handle, title)
+
+  set_default_size = width, height ->
+    return gtk4_window_set_default_size_native(self.handle, width, height)
+
+  set_resizable = value ->
+    self.resizable = value
+    return self
+
+  set_decorated = value ->
+    return gtk4_window_set_decorated_native(self.handle, value)
+
+  set_child = widget ->
+    self.child_widget = widget
+    gtk4_window_set_child_native(self.handle, widget.handle)
+    return self
+
+  child = ->
+    return self.child_widget
+
+  add_action = action ->
+    self.action = action
+    return self
+
+  set_modal = value ->
+    self.modal = value
+    return self
+
+  fullscreen = ->
+    self.fullscreen_value = true
+    return self
+
+  unfullscreen = ->
+    self.fullscreen_value = false
+    return self
+
+  on_close_request = fn ->
+    self.close_handler = fn
+    return self

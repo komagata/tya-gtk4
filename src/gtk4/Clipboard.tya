@@ -1,0 +1,11 @@
+class Clipboard
+  static default = ->
+    return Clipboard()
+
+  set_text = text ->
+    self.text = text
+    return gtk4_clipboard_set_native(text)
+
+  read_text = fn ->
+    fn(self.text)
+    return nil

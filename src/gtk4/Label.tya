@@ -1,0 +1,12 @@
+class Label
+  static new = text ->
+    return Label(gtk4_widget_new_native("label", text))
+
+  initialize = handle ->
+    self.handle = handle
+
+  set_text = text ->
+    return gtk4_widget_set_text_native(self.handle, text)
+
+  text = ->
+    return gtk4_widget_get_text_native(self.handle)

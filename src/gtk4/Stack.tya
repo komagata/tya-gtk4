@@ -1,0 +1,15 @@
+class Stack
+  static new = ->
+    return Stack(gtk4_widget_new_native("stack", ""))
+
+  initialize = handle ->
+    self.handle = handle
+    self.visible = ""
+
+  add_named = widget, name ->
+    self.visible = name
+    return gtk4_widget_append_native(self.handle, widget.handle)
+
+  set_visible_child_name = name ->
+    self.visible = name
+    return self

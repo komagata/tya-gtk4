@@ -1,0 +1,16 @@
+import gtk4
+
+class Preferences
+  static activate = app ->
+    window = Window.new(app)
+    stack = Stack.new()
+    stack.add_named(Label.new("General"), "general")
+    stack.add_named(Label.new("Advanced"), "advanced")
+    stack.set_visible_child_name("general")
+    window.set_child(stack)
+    window.present()
+    app.quit_after(100)
+
+app = Application.new("org.example.Preferences")
+app.on_activate(Preferences.activate)
+app.run(args())

@@ -1,0 +1,22 @@
+class DropDown
+  static from_strings = values ->
+    dropdown = DropDown(gtk4_widget_new_native("label", values.join(",")))
+    dropdown.values = values
+    dropdown.index = 0
+    return dropdown
+
+  initialize = handle ->
+    self.handle = handle
+    self.values = []
+    self.index = 0
+
+  selected = ->
+    return self.index
+
+  set_selected = index ->
+    self.index = index
+    return self
+
+  on_changed = fn ->
+    self.changed = fn
+    return self

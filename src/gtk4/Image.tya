@@ -1,0 +1,13 @@
+class Image
+  static from_file = path ->
+    return Image(gtk4_widget_new_native("image", path))
+
+  static from_bytes = name, _bytes ->
+    # v0.1 keeps bytes conversion compile-safe; file-backed images are native.
+    return Image(gtk4_widget_new_native("label", name))
+
+  initialize = handle ->
+    self.handle = handle
+
+  set_pixel_size = size ->
+    return gtk4_widget_set_number_native(self.handle, "pixel_size", size)

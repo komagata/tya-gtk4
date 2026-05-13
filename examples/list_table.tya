@@ -1,0 +1,16 @@
+import gtk4
+
+class ListTable
+  static activate = app ->
+    store = ListStore.new()
+    store.append({ name: "Ada" }).append({ name: "Matz" })
+    view = ColumnView.new(store)
+    view.append_text_column("Name", row -> row["name"])
+    window = Window.new(app)
+    window.set_child(view)
+    window.present()
+    app.quit_after(100)
+
+app = Application.new("org.example.ListTable")
+app.on_activate(ListTable.activate)
+app.run(args())

@@ -1,0 +1,7 @@
+class Shortcut
+  static new = trigger, action_name ->
+    return Shortcut(trigger, action_name)
+
+  initialize = trigger, action_name ->
+    self.trigger = trigger
+    self.action_name = action_name

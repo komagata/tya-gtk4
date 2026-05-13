@@ -1,0 +1,12 @@
+class Action
+  static new = name, fn ->
+    return Action(name, false, false, fn)
+
+  static toggle = name, initial, fn ->
+    return Action(name, true, initial, fn)
+
+  initialize = name, toggle, active, fn ->
+    self.name = name
+    self.toggle = toggle
+    self.active = active
+    self.fn = fn

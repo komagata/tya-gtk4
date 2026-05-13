@@ -1,0 +1,18 @@
+import gtk4
+
+class FileExample
+  static file_result = result ->
+    return result
+
+  static activate = app ->
+    window = Window.new(app)
+    view = TextView.new()
+    view.set_text("File dialog callbacks return structured results in headless smoke tests.")
+    FileDialog.open(window, FileExample.file_result)
+    window.set_child(view)
+    window.present()
+    app.quit_after(100)
+
+app = Application.new("org.example.FileExample")
+app.on_activate(FileExample.activate)
+app.run(args())

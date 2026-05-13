@@ -1,0 +1,12 @@
+class ProgressBar
+  static new = ->
+    return ProgressBar(gtk4_widget_new_native("progress", ""))
+
+  initialize = handle ->
+    self.handle = handle
+
+  set_fraction = value ->
+    return gtk4_widget_set_number_native(self.handle, "fraction", value)
+
+  set_text = text ->
+    return gtk4_widget_set_text_native(self.handle, text)

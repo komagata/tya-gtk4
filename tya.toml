@@ -1,0 +1,33 @@
+name = "gtk4"
+version = "0.1.0"
+
+[native]
+sources = ["native/gtk4_binding.c"]
+headers = ["include/gtk4_binding.h"]
+include_dirs = ["include"]
+pkg_config = ["gtk4"]
+cflags = []
+ldflags = []
+
+[native.functions]
+gtk4_app_new_native = { symbol = "tya_gtk4_app_new", arity = 2 }
+gtk4_app_run_native = { symbol = "tya_gtk4_app_run", arity = 3 }
+gtk4_app_quit_native = { symbol = "tya_gtk4_app_quit", arity = 1 }
+gtk4_window_new_native = { symbol = "tya_gtk4_window_new", arity = 1 }
+gtk4_window_present_native = { symbol = "tya_gtk4_window_present", arity = 1 }
+gtk4_window_close_native = { symbol = "tya_gtk4_window_close", arity = 1 }
+gtk4_window_set_title_native = { symbol = "tya_gtk4_window_set_title", arity = 2 }
+gtk4_window_set_default_size_native = { symbol = "tya_gtk4_window_set_default_size", arity = 3 }
+gtk4_window_set_decorated_native = { symbol = "tya_gtk4_window_set_decorated", arity = 2 }
+gtk4_window_set_child_native = { symbol = "tya_gtk4_window_set_child", arity = 2 }
+gtk4_widget_new_native = { symbol = "tya_gtk4_widget_new", arity = 2 }
+gtk4_widget_set_text_native = { symbol = "tya_gtk4_widget_set_text", arity = 2 }
+gtk4_widget_get_text_native = { symbol = "tya_gtk4_widget_get_text", arity = 1 }
+gtk4_widget_append_native = { symbol = "tya_gtk4_widget_append", arity = 2 }
+gtk4_widget_set_bool_native = { symbol = "tya_gtk4_widget_set_bool", arity = 3 }
+gtk4_widget_get_bool_native = { symbol = "tya_gtk4_widget_get_bool", arity = 2 }
+gtk4_widget_set_number_native = { symbol = "tya_gtk4_widget_set_number", arity = 3 }
+gtk4_widget_signal_native = { symbol = "tya_gtk4_widget_signal", arity = 3 }
+gtk4_css_load_native = { symbol = "tya_gtk4_css_load", arity = 1 }
+gtk4_clipboard_set_native = { symbol = "tya_gtk4_clipboard_set", arity = 1 }
+gtk4_timer_quit_native = { symbol = "tya_gtk4_timer_quit", arity = 2 }

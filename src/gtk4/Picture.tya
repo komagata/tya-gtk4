@@ -1,0 +1,17 @@
+class Picture
+  static from_file = path ->
+    return Picture(gtk4_widget_new_native("picture", path))
+
+  static from_bytes = name, _bytes ->
+    return Picture(gtk4_widget_new_native("label", name))
+
+  initialize = handle ->
+    self.handle = handle
+
+  set_can_shrink = value ->
+    self.can_shrink = value
+    return self
+
+  set_content_fit = mode ->
+    self.content_fit = mode
+    return self

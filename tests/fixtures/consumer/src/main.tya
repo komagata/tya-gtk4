@@ -1,0 +1,4 @@
+import gtk4
+
+label = Label.new("consumer")
+println(label.text())

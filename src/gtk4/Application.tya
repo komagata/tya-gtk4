@@ -1,0 +1,36 @@
+class Application
+  static new = app_id, options ->
+    if options == nil
+      options = {}
+    return Application(gtk4_app_new_native(app_id, options))
+
+  initialize = handle ->
+    self.handle = handle
+    self.activate_handler = nil
+
+  on_activate = fn ->
+    self.activate_handler = fn
+    return self
+
+  on_open = fn ->
+    self.open_handler = fn
+    return self
+
+  add_action = action ->
+    self.action = action
+    return self
+
+  set_accels_for_action = action_name, shortcuts ->
+    self.accels = { action: action_name, shortcuts: shortcuts }
+    return self
+
+  run = _argv ->
+    if self.activate_handler == nil
+      self.activate_handler = _app -> nil
+    return gtk4_app_run_native(self.handle, self.activate_handler, self)
+
+  quit = ->
+    return gtk4_app_quit_native(self.handle)
+
+  quit_after = ms ->
+    return gtk4_timer_quit_native(self.handle, ms)

@@ -1,0 +1,6 @@
+class TreeExpander
+  static new = ->
+    return TreeExpander(gtk4_widget_new_native("label", ""))
+
+  initialize = handle ->
+    self.handle = handle

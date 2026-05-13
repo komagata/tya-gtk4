@@ -1,0 +1,23 @@
+class ListBox
+  static new = ->
+    return ListBox(gtk4_widget_new_native("listbox", ""))
+
+  initialize = handle ->
+    self.handle = handle
+    self.items = []
+
+  append = widget ->
+    self.items.push(widget)
+    gtk4_widget_append_native(self.handle, widget.handle)
+    return self
+
+  remove = widget ->
+    self.removed = widget
+    return self
+
+  selected_row = ->
+    return nil
+
+  on_row_selected = fn ->
+    self.row_selected = fn
+    return self

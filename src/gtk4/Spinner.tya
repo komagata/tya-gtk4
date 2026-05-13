@@ -1,0 +1,14 @@
+class Spinner
+  static new = ->
+    return Spinner(gtk4_widget_new_native("spinner", ""))
+
+  initialize = handle ->
+    self.handle = handle
+
+  start = ->
+    self.running = true
+    return self
+
+  stop = ->
+    self.running = false
+    return self

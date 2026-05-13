@@ -1,0 +1,18 @@
+class Notebook
+  static new = ->
+    return Notebook(gtk4_widget_new_native("notebook", ""))
+
+  initialize = handle ->
+    self.handle = handle
+    self.page = 0
+
+  append_page = widget, _label ->
+    gtk4_widget_append_native(self.handle, widget.handle)
+    return self
+
+  current_page = ->
+    return self.page
+
+  set_current_page = index ->
+    self.page = index
+    return self

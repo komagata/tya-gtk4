@@ -1,0 +1,16 @@
+class ColumnView
+  static new = store ->
+    return ColumnView(gtk4_widget_new_native("listbox", ""), store)
+
+  initialize = handle, store ->
+    self.handle = handle
+    self.store = store
+    self.columns = []
+
+  append_text_column = title, getter ->
+    self.columns.push({ title: title, getter: getter })
+    return self
+
+  on_activate = fn ->
+    self.activate = fn
+    return self

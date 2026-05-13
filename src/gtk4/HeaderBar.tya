@@ -1,0 +1,14 @@
+class HeaderBar
+  static new = ->
+    return HeaderBar(gtk4_widget_new_native("headerbar", ""))
+
+  initialize = handle ->
+    self.handle = handle
+
+  pack_start = widget ->
+    self.start = widget
+    return self
+
+  pack_end = widget ->
+    self.end = widget
+    return self

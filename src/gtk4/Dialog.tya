@@ -1,0 +1,20 @@
+class Dialog
+  static message = parent, title, body ->
+    return Dialog(parent, title, body, "message")
+
+  static error = parent, title, body ->
+    return Dialog(parent, title, body, "error")
+
+  initialize = parent, title, body, kind ->
+    self.parent = parent
+    self.title = title
+    self.body = body
+    self.kind = kind
+
+  present = ->
+    self.presented = true
+    return self
+
+  close = ->
+    self.closed = true
+    return self

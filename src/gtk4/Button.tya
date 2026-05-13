@@ -1,0 +1,12 @@
+class Button
+  static new = label ->
+    return Button(gtk4_widget_new_native("button", label))
+
+  initialize = handle ->
+    self.handle = handle
+
+  set_label = label ->
+    return gtk4_widget_set_text_native(self.handle, label)
+
+  on_clicked = fn ->
+    return gtk4_widget_signal_native(self.handle, "clicked", fn)

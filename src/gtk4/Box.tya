@@ -1,0 +1,32 @@
+class Box
+  static vertical = spacing ->
+    return Box(gtk4_widget_new_native("box-v", spacing))
+
+  static horizontal = spacing ->
+    return Box(gtk4_widget_new_native("box-h", spacing))
+
+  initialize = handle ->
+    self.handle = handle
+
+  append = widget ->
+    gtk4_widget_append_native(self.handle, widget.handle)
+    return self
+
+  prepend = widget ->
+    return self.append(widget)
+
+  remove = widget ->
+    self.removed = widget
+    return self
+
+  set_margin = top, right, bottom, left ->
+    self.margin = [top, right, bottom, left]
+    return self
+
+  add_css_class = name ->
+    self.css_class = name
+    return self
+
+  remove_css_class = name ->
+    self.removed_css_class = name
+    return self

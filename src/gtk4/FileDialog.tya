@@ -1,0 +1,9 @@
+class FileDialog
+  static open = _parent, fn ->
+    fn({ ok: false, error: "gtk4 file dialog requires user interaction" })
+
+  static save = _parent, fn ->
+    fn({ ok: false, error: "gtk4 file dialog requires user interaction" })
+
+  static select_folder = _parent, fn ->
+    fn({ ok: false, error: "gtk4 file dialog requires user interaction" })
