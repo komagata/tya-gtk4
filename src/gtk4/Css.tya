@@ -5,7 +5,7 @@ class Css
     return Css(gtk4_css_load_native(text))
 
   static load_file = path ->
-    return Css.load(file.File.read(path))
+    return Css.load(file.File().read(path))
 
   static add_provider = css ->
     return css

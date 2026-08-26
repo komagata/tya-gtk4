@@ -1,4 +1,7 @@
 class Picture
+  static new = ->
+    return Picture(gtk4_widget_new_native("picture", ""))
+
   static from_file = path ->
     return Picture(gtk4_widget_new_native("picture", path))
 

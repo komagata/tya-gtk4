@@ -25,6 +25,10 @@ typedef struct {
   GtkApplication *app;
 } QuitTimer;
 
+typedef struct {
+  TyaValue fn;
+} EveryTimer;
+
 static void fail(const char *op) {
   int len = snprintf(NULL, 0, "gtk4 %s failed", op);
   char *msg = (char *)malloc((size_t)len + 1);
@@ -62,6 +66,11 @@ static GObject *object_for(TyaValue value, const char *op) {
   return handles[id];
 }
 
+GObject *tya_gtk4_object_from_handle(int handle) {
+  if (handle <= 0 || handle >= MAX_HANDLES) return NULL;
+  return handles[handle];
+}
+
 static GtkWidget *widget_for(TyaValue value, const char *op) {
   return GTK_WIDGET(object_for(value, op));
 }
@@ -92,6 +101,16 @@ static gboolean quit_later(gpointer data) {
   g_application_quit(G_APPLICATION(timer->app));
   free(timer);
   return G_SOURCE_REMOVE;
+}
+
+static gboolean tick_later(gpointer data) {
+  EveryTimer *timer = (EveryTimer *)data;
+  TyaValue result = tya_call1(timer->fn, tya_nil());
+  if (!tya_truthy(result)) {
+    free(timer);
+    return G_SOURCE_REMOVE;
+  }
+  return G_SOURCE_CONTINUE;
 }
 
 TyaValue tya_gtk4_app_new(TyaValue __this, TyaValue app_id, TyaValue options, TyaValue a2, TyaValue a3) {
@@ -125,6 +144,14 @@ TyaValue tya_gtk4_timer_quit(TyaValue __this, TyaValue app, TyaValue ms, TyaValu
   QuitTimer *timer = (QuitTimer *)malloc(sizeof(QuitTimer));
   timer->app = app_for(app, "application timer quit");
   g_timeout_add((guint)ms.number, quit_later, timer);
+  return tya_nil();
+}
+
+TyaValue tya_gtk4_timer_every(TyaValue __this, TyaValue ms, TyaValue fn, TyaValue a2, TyaValue a3) {
+  (void)__this; (void)a2; (void)a3;
+  EveryTimer *timer = (EveryTimer *)malloc(sizeof(EveryTimer));
+  timer->fn = fn;
+  g_timeout_add((guint)ms.number, tick_later, timer);
   return tya_nil();
 }
 
@@ -191,7 +218,15 @@ TyaValue tya_gtk4_widget_new(TyaValue __this, TyaValue kind, TyaValue text, TyaV
   else if (strcmp(k, "spinner") == 0) w = gtk_spinner_new();
   else if (strcmp(k, "textview") == 0) w = gtk_text_view_new();
   else if (strcmp(k, "image") == 0) w = gtk_image_new_from_file(str_arg(text));
-  else if (strcmp(k, "picture") == 0) w = gtk_picture_new_for_filename(str_arg(text));
+  else if (strcmp(k, "picture") == 0) {
+    const char *path = str_arg(text);
+    w = path[0] == '\0' ? gtk_picture_new() : gtk_picture_new_for_filename(path);
+  }
+  else if (strcmp(k, "dropdown") == 0) {
+    char **items = g_strsplit(str_arg(text), ",", -1);
+    w = gtk_drop_down_new_from_strings((const char * const *)items);
+    g_strfreev(items);
+  }
   else w = gtk_label_new(str_arg(text));
   return tya_number(next_handle(G_OBJECT(w), "widget new"));
 }
@@ -202,7 +237,10 @@ TyaValue tya_gtk4_widget_set_text(TyaValue __this, TyaValue widget, TyaValue tex
   if (GTK_IS_LABEL(w)) gtk_label_set_text(GTK_LABEL(w), str_arg(text));
   else if (GTK_IS_BUTTON(w)) gtk_button_set_label(GTK_BUTTON(w), str_arg(text));
   else if (GTK_IS_ENTRY(w)) gtk_editable_set_text(GTK_EDITABLE(w), str_arg(text));
-  else if (GTK_IS_PROGRESS_BAR(w)) gtk_progress_bar_set_text(GTK_PROGRESS_BAR(w), str_arg(text));
+  else if (GTK_IS_PROGRESS_BAR(w)) {
+    gtk_progress_bar_set_text(GTK_PROGRESS_BAR(w), str_arg(text));
+    gtk_progress_bar_set_show_text(GTK_PROGRESS_BAR(w), TRUE);
+  }
   return tya_nil();
 }
 
@@ -256,7 +294,26 @@ TyaValue tya_gtk4_widget_set_number(TyaValue __this, TyaValue widget, TyaValue p
   const char *p = str_arg(prop);
   if (GTK_IS_PROGRESS_BAR(w) && strcmp(p, "fraction") == 0) gtk_progress_bar_set_fraction(GTK_PROGRESS_BAR(w), value.number);
   else if (GTK_IS_IMAGE(w) && strcmp(p, "pixel_size") == 0) gtk_image_set_pixel_size(GTK_IMAGE(w), (int)value.number);
+  else if (GTK_IS_DROP_DOWN(w) && strcmp(p, "selected") == 0) gtk_drop_down_set_selected(GTK_DROP_DOWN(w), (guint)value.number);
+  else if (strcmp(p, "margin-top") == 0) gtk_widget_set_margin_top(w, (int)value.number);
+  else if (strcmp(p, "margin-right") == 0) gtk_widget_set_margin_end(w, (int)value.number);
+  else if (strcmp(p, "margin-bottom") == 0) gtk_widget_set_margin_bottom(w, (int)value.number);
+  else if (strcmp(p, "margin-left") == 0) gtk_widget_set_margin_start(w, (int)value.number);
   return tya_nil();
+}
+
+TyaValue tya_gtk4_widget_add_css_class(TyaValue __this, TyaValue widget, TyaValue name, TyaValue a2, TyaValue a3) {
+  (void)__this; (void)a2; (void)a3;
+  gtk_widget_add_css_class(widget_for(widget, "add css class"), str_arg(name));
+  return tya_nil();
+}
+
+TyaValue tya_gtk4_widget_get_number(TyaValue __this, TyaValue widget, TyaValue prop, TyaValue a2, TyaValue a3) {
+  (void)__this; (void)a2; (void)a3;
+  GtkWidget *w = widget_for(widget, "get number");
+  const char *p = str_arg(prop);
+  if (GTK_IS_DROP_DOWN(w) && strcmp(p, "selected") == 0) return tya_number((double)gtk_drop_down_get_selected(GTK_DROP_DOWN(w)));
+  return tya_number(0);
 }
 
 TyaValue tya_gtk4_widget_signal(TyaValue __this, TyaValue widget, TyaValue signal_name, TyaValue fn, TyaValue a3) {

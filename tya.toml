@@ -27,7 +27,10 @@ gtk4_widget_append_native = { symbol = "tya_gtk4_widget_append", arity = 2 }
 gtk4_widget_set_bool_native = { symbol = "tya_gtk4_widget_set_bool", arity = 3 }
 gtk4_widget_get_bool_native = { symbol = "tya_gtk4_widget_get_bool", arity = 2 }
 gtk4_widget_set_number_native = { symbol = "tya_gtk4_widget_set_number", arity = 3 }
+gtk4_widget_get_number_native = { symbol = "tya_gtk4_widget_get_number", arity = 2 }
+gtk4_widget_add_css_class_native = { symbol = "tya_gtk4_widget_add_css_class", arity = 2 }
 gtk4_widget_signal_native = { symbol = "tya_gtk4_widget_signal", arity = 3 }
 gtk4_css_load_native = { symbol = "tya_gtk4_css_load", arity = 1 }
 gtk4_clipboard_set_native = { symbol = "tya_gtk4_clipboard_set", arity = 1 }
 gtk4_timer_quit_native = { symbol = "tya_gtk4_timer_quit", arity = 2 }
+gtk4_timer_every_native = { symbol = "tya_gtk4_timer_every", arity = 2 }

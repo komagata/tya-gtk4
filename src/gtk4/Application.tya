@@ -34,3 +34,6 @@ class Application
 
   quit_after = ms ->
     return gtk4_timer_quit_native(self.handle, ms)
+
+  every = ms, fn ->
+    return gtk4_timer_every_native(ms, fn)

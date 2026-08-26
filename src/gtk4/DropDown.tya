@@ -1,8 +1,7 @@
 class DropDown
   static from_strings = values ->
-    dropdown = DropDown(gtk4_widget_new_native("label", values.join(",")))
+    dropdown = DropDown(gtk4_widget_new_native("dropdown", values.join(",")))
     dropdown.values = values
-    dropdown.index = 0
     return dropdown
 
   initialize = handle ->
@@ -11,12 +10,13 @@ class DropDown
     self.index = 0
 
   selected = ->
+    self.index = gtk4_widget_get_number_native(self.handle, "selected")
     return self.index
 
   set_selected = index ->
     self.index = index
+    gtk4_widget_set_number_native(self.handle, "selected", index)
     return self
 
   on_changed = fn ->
-    self.changed = fn
-    return self
+    return gtk4_widget_signal_native(self.handle, "notify::selected", fn)

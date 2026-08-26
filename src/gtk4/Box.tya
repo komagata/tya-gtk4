@@ -20,11 +20,14 @@ class Box
     return self
 
   set_margin = top, right, bottom, left ->
-    self.margin = [top, right, bottom, left]
+    gtk4_widget_set_number_native(self.handle, "margin-top", top)
+    gtk4_widget_set_number_native(self.handle, "margin-right", right)
+    gtk4_widget_set_number_native(self.handle, "margin-bottom", bottom)
+    gtk4_widget_set_number_native(self.handle, "margin-left", left)
     return self
 
   add_css_class = name ->
-    self.css_class = name
+    gtk4_widget_add_css_class_native(self.handle, name)
     return self
 
   remove_css_class = name ->
